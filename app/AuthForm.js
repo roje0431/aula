@@ -31,7 +31,10 @@ export default function AuthForm({ mode }) {
       </label>
       <label>
         Contraseña
-        <div className="password-field" style={{ position: "relative", display: "flex", alignItems: "center" }}>
+        <div
+          className="password-field"
+          style={{ position: "relative", display: "flex", alignItems: "center" }}
+        >
           <input
             name="password"
             type={showPassword ? "text" : "password"}
@@ -57,14 +60,30 @@ export default function AuthForm({ mode }) {
             }}
           >
             {showPassword ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94" />
                 <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
                 <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
                 <line x1="1" y1="1" x2="23" y2="23" />
               </svg>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
@@ -93,9 +112,3 @@ export default function AuthForm({ mode }) {
     </form>
   );
 }
-```[cite: 3]
-
-### Detalles clave
-* **`type="button"` en el ícono:** evita que al pulsar el ojo se envíe el formulario por accidente.
-* **Accesibilidad:** incluye `aria-label`, `aria-pressed` y `aria-hidden="true"` en los SVG.
-* **Sin dependencias extras:** usa íconos SVG inline y mantiene la lógica de `useActionState` y `FormData` intacta[cite: 3].
