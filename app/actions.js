@@ -1,0 +1,75 @@
+"use server";
+import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { q } from "@/lib/db";
+import { createSession, requireUser } from "@/lib/auth";
+import { SUBJECTS } from "@/lib/data";
+
+const str = (f, k) => String(f.get(k) ?? "").trim();
+const validLevel = (n) => Number.isInteger(n) && n >= 1 && n <= 7;
+
+export async function register(_, form) {
+  const name = str(form, "name");
+  const email = str(form, "email").toLowerCase();
+  const password = String(form.get("password") ?? "");
+  const level = Number(form.get("level"));
+  if (name.length < 2 || name.length > 80) return { error: "Escribe tu nombre." };
+  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: "Correo no válido." };
+  if (password.length < 8 || password.length > 72) return { error: "La contraseña debe tener entre 8 y 72 caracteres." };
+  if (!validLevel(level)) return { error: "Elige tu año." };
+  const hash = await bcrypt.hash(password, 10);
+  const [u] = await q(
+    "insert into users(name,email,password_hash,level) values($1,$2,$3,$4) on conflict(email) do nothing returning id",
+    [name, email, hash, level]);
+  if (!u) return { error: "Ese correo ya está registrado." };
+  await createSession(u.id);
+  redirect("/aula");
+}
+
+export async function login(_, form) {
+  const email = str(form, "email").toLowerCase();
+  const password = String(form.get("password") ?? "");
+  const [u] = await q("select id, password_hash, locked_until > now() as locked from users where email=$1", [email]);
+  if (u?.locked) return { error: "Demasiados intentos. Espera 15 minutos." };
+  if (!u || !(await bcrypt.compare(password, u.password_hash))) {
+    if (u) await q(
+      `update users set failed = case when failed >= 4 then 0 else failed + 1 end,
+       locked_until = case when failed >= 4 then now() + interval '15 minutes' else null end where id=$1`, [u.id]);
+    return { error: "Correo o contraseña incorrectos." };
+  }
+  await q("update users set failed=0, locked_until=null where id=$1", [u.id]);
+  await createSession(u.id);
+  redirect("/aula");
+}
+
+export async function logout() {
+  (await cookies()).delete("session");
+  redirect("/");
+}
+
+export async function toggleDone(form) {
+  const user = await requireUser();
+  const id = Number(form.get("id"));
+  const removed = await q("delete from progress where user_id=$1 and exercise_id=$2 returning 1", [user.id, id]);
+  if (!removed.length) await q("insert into progress(user_id,exercise_id) values($1,$2) on conflict do nothing", [user.id, id]);
+  revalidatePath(`/aula/ejercicio/${id}`);
+}
+
+export async function saveExercise(_, form) {
+  const user = await requireUser();
+  if (user.role !== "profesor") return { error: "Solo el profesor puede hacer esto." };
+  const id = Number(form.get("id")) || null;
+  const subject = str(form, "subject");
+  const level = Number(form.get("level"));
+  const title = str(form, "title"), statement = str(form, "statement");
+  const solution = str(form, "solution"), video = str(form, "video_url"), hint = str(form, "hint");
+  if (!SUBJECTS[subject] || !validLevel(level) || !title || !statement) return { error: "Completa materia, año, título y enunciado." };
+  if (video && !/^(https:\/\/|\/videos\/)/.test(video)) return { error: "El vídeo debe ser un enlace https://" };
+  const data = [subject, level, title, statement, solution, video, hint];
+  if (id) await q("update exercises set subject=$1,level=$2,title=$3,statement=$4,solution=$5,video_url=$6,hint=$7 where id=$8", [...data, id]);
+  else await q("insert into exercises(subject,level,title,statement,solution,video_url,hint) values($1,$2,$3,$4,$5,$6,$7)", data);
+  revalidatePath("/profesor");
+  redirect("/profesor?ok=1");
+}
