@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Rich from "@/lib/Rich";
 
 function speak(text) {
   if (!window.speechSynthesis) return;
@@ -12,7 +13,7 @@ function speak(text) {
 export default function Guide({ hint, solution }) {
   const items = [
     ...(hint ? [{ label: "Pista", text: hint }] : []),
-    ...solution.split("\n").map((t) => t.replace(/^\s*\d+\)\s*/, "").trim()).filter(Boolean)
+    ...solution.split("\n").map((t) => t.replace(/^\s*\d+[.)]\s+/, "").trim()).filter(Boolean)
       .map((text, i) => ({ label: `Paso ${i + 1}`, text })),
   ];
   const [shown, setShown] = useState(0);
@@ -25,8 +26,8 @@ export default function Guide({ hint, solution }) {
       <div aria-live="polite">
         {items.slice(0, shown).map((it) => <div className="msg" key={it.label}>
           <b>{it.label}</b>
-          <div>{it.text}</div>
-          <button type="button" className="link" onClick={() => speak(it.text)}>🔊 Escuchar</button>
+          <div><Rich text={it.text} /></div>
+          <button type="button" className="link" onClick={() => speak(it.text.replace(/[$\\{}]/g, " "))}>🔊 Escuchar</button>
         </div>)}
       </div>
       <p>{next

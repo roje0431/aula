@@ -25,3 +25,13 @@ Los vídeos nuevos conviene subirlos a YouTube (como "no listados") y pegar el e
 
 ## 5. Profesor guiado
 No necesita claves ni tiene costo de API: muestra la pista y los pasos que escribas en cada ejercicio.
+
+## 6. Cargar los ejercicios (1.244)
+En el SQL Editor de Neon ejecuta, en orden: `neon.sql`, `neon_ejercicios_1.sql`, `neon_ejercicios_2.sql` y `neon_ejercicios_3.sql`.
+No borra alumnos ni progreso, y repetirlo no duplica ejercicios. Luego sube el código nuevo a GitHub para que Vercel publique.
+
+Las figuras de los ejercicios siguen alojadas en tu proyecto de Lovable: si lo borras, dejarán de verse.
+
+Opcional, para quitar los ejemplos iniciales (ojo: borra también los que hayas creado sin vídeo):
+
+    delete from exercises where source_id is null and video_url = '';

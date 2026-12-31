@@ -1,3 +1,4 @@
+-- Después ejecuta neon_ejercicios_1, 2 y 3.
 -- Pega todo este archivo en el SQL Editor de Neon y pulsa Run (una sola vez).
 create table if not exists users (
   id serial primary key,
@@ -63,39 +64,40 @@ where not exists (select 1 from exercises);
 
 -- Pistas y pasos de los ejemplos
 alter table exercises add column if not exists hint text not null default '';
-update exercises set hint='¿Qué operaciones se hacen primero?' where title='Operaciones combinadas' and hint='';
-update exercises set hint='Deja sola la x: empieza pasando el 7 al otro lado.' where title='Ecuación con enteros' and hint='';
-update exercises set hint='Reúne las x en un lado y los números en el otro.' where title='Ecuación de primer grado' and hint='';
-update exercises set hint='Busca dos números que multiplicados den 6 y sumados den 5.' where title='Ecuación de segundo grado' and hint='';
-update exercises set hint='La suma de logaritmos de igual base es el logaritmo del producto.' where title='Logaritmos' and hint='';
+alter table exercises add column if not exists source_id text unique;
+update exercises set hint='¿Qué operaciones se hacen primero?' where title='Operaciones combinadas' and hint='' and source_id is null;
+update exercises set hint='Deja sola la x: empieza pasando el 7 al otro lado.' where title='Ecuación con enteros' and hint='' and source_id is null;
+update exercises set hint='Reúne las x en un lado y los números en el otro.' where title='Ecuación de primer grado' and hint='' and source_id is null;
+update exercises set hint='Busca dos números que multiplicados den 6 y sumados den 5.' where title='Ecuación de segundo grado' and hint='' and source_id is null;
+update exercises set hint='La suma de logaritmos de igual base es el logaritmo del producto.' where title='Logaritmos' and hint='' and source_id is null;
 update exercises set hint='Regla de la potencia: la derivada de xⁿ es n·xⁿ⁻¹.', solution='Deriva 3x³ y −2x²: 9x² y −4x.
 Deriva 5x y −1: 5 y 0.
-Junta los términos: 9x² − 4x + 5.' where title='Derivada de un polinomio' and hint='';
-update exercises set hint='Halla la primitiva y resta sus valores en 2 y en 0.' where title='Integral definida' and hint='';
+Junta los términos: 9x² − 4x + 5.' where title='Derivada de un polinomio' and hint='' and source_id is null;
+update exercises set hint='Halla la primitiva y resta sus valores en 2 y en 0.' where title='Integral definida' and hint='' and source_id is null;
 update exercises set hint='La rapidez relaciona la distancia con el tiempo.', solution='Usa v = d/t.
-Sustituye: v = 120/15 = 8 m/s.' where title='Rapidez media' and hint='';
+Sustituye: v = 120/15 = 8 m/s.' where title='Rapidez media' and hint='' and source_id is null;
 update exercises set hint='La densidad es la masa que hay en cada unidad de volumen.', solution='Usa d = m/V.
-Sustituye: d = 200/50 = 4 g/cm³.' where title='Densidad' and hint='';
+Sustituye: d = 200/50 = 4 g/cm³.' where title='Densidad' and hint='' and source_id is null;
 update exercises set hint='Mira cuánto cambia la velocidad en cada segundo.', solution='Cambio de velocidad: 20 − 0 = 20 m/s.
-Divide entre el tiempo: 20/5 = 4 m/s².' where title='Aceleración' and hint='';
+Divide entre el tiempo: 20/5 = 4 m/s².' where title='Aceleración' and hint='' and source_id is null;
 update exercises set hint='Relaciona fuerza, masa y aceleración.', solution='Usa F = m·a.
-Sustituye: F = 10×3 = 30 N.' where title='Segunda ley de Newton' and hint='';
+Sustituye: F = 10×3 = 30 N.' where title='Segunda ley de Newton' and hint='' and source_id is null;
 update exercises set hint='Relaciona voltaje, corriente y resistencia.', solution='Usa V = I·R y despeja: I = V/R.
-Sustituye: I = 12/6 = 2 A.' where title='Ley de Ohm' and hint='';
+Sustituye: I = 12/6 = 2 A.' where title='Ley de Ohm' and hint='' and source_id is null;
 update exercises set hint='La velocidad va elevada al cuadrado.', solution='Usa Ec = ½·m·v².
-Sustituye: ½×2×100 = 100 J.' where title='Energía cinética' and hint='';
+Sustituye: ½×2×100 = 100 J.' where title='Energía cinética' and hint='' and source_id is null;
 update exercises set hint='Parte del reposo, así que la velocidad inicial es cero.', solution='Usa h = ½·g·t².
-Sustituye: 4,9×9 = 44,1 m.' where title='Caída libre' and hint='';
+Sustituye: 4,9×9 = 44,1 m.' where title='Caída libre' and hint='' and source_id is null;
 update exercises set hint='Piensa en el agua cuando hierve.', solution='El líquido pasa a gas al recibir calor.
-Se llama vaporización (evaporación o ebullición).' where title='Estados de la materia' and hint='';
+Se llama vaporización (evaporación o ebullición).' where title='Estados de la materia' and hint='' and source_id is null;
 update exercises set hint='Cuenta cuántos tipos de átomos distintos hay.', solution='O₂ tiene un solo tipo de átomo: es un elemento.
-H₂O tiene hidrógeno y oxígeno unidos: es un compuesto.' where title='Elemento o compuesto' and hint='';
+H₂O tiene hidrógeno y oxígeno unidos: es un compuesto.' where title='Elemento o compuesto' and hint='' and source_id is null;
 update exercises set hint='El número másico cuenta protones y neutrones.', solution='Z = 11 indica 11 protones.
-Neutrones = A − Z = 23 − 11 = 12.' where title='Partículas del átomo' and hint='';
+Neutrones = A − Z = 23 − 11 = 12.' where title='Partículas del átomo' and hint='' and source_id is null;
 update exercises set hint='Suma las masas de todos los átomos de H₂O.', solution='Dos hidrógenos: 2×1 = 2.
-Suma el oxígeno: 2 + 16 = 18 g/mol.' where title='Masa molar' and hint='';
-update exercises set hint='Cuenta los electrones de valencia del carbono (Z = 6).' where title='Tetravalencia del carbono' and hint='';
+Suma el oxígeno: 2 + 16 = 18 g/mol.' where title='Masa molar' and hint='' and source_id is null;
+update exercises set hint='Cuenta los electrones de valencia del carbono (Z = 6).' where title='Tetravalencia del carbono' and hint='' and source_id is null;
 update exercises set hint='Molaridad es moles de soluto por litro de disolución.', solution='Usa M = n/V.
-Sustituye: 0,5/2 = 0,25 mol/L.' where title='Molaridad' and hint='';
+Sustituye: 0,5/2 = 0,25 mol/L.' where title='Molaridad' and hint='' and source_id is null;
 update exercises set hint='Un ácido fuerte se disocia por completo.', solution='[H⁺] = 0,01 = 10⁻² mol/L.
-pH = −log[H⁺] = 2.' where title='pH de un ácido fuerte' and hint='';
+pH = −log[H⁺] = 2.' where title='pH de un ácido fuerte' and hint='' and source_id is null;

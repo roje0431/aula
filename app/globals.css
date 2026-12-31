@@ -30,3 +30,7 @@ details{background:var(--card);border-radius:14px;padding:14px;margin:14px 0}
 .ok{color:var(--green);font-weight:700}
 .msg{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0}
 .msg.user{background:#dcefe5;margin-left:15%}
+.figura{max-width:100%;border-radius:14px;display:block;margin:12px 0}
+.resumen{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.unit{font-size:17px;margin-bottom:0}
+math{max-width:100%;overflow-x:auto}

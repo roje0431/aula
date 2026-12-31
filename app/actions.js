@@ -67,9 +67,11 @@ export async function saveExercise(_, form) {
   const solution = str(form, "solution"), video = str(form, "video_url"), hint = str(form, "hint");
   if (!SUBJECTS[subject] || !validLevel(level) || !title || !statement) return { error: "Completa materia, año, título y enunciado." };
   if (video && !/^(https:\/\/|\/videos\/)/.test(video)) return { error: "El vídeo debe ser un enlace https://" };
-  const data = [subject, level, title, statement, solution, video, hint];
-  if (id) await q("update exercises set subject=$1,level=$2,title=$3,statement=$4,solution=$5,video_url=$6,hint=$7 where id=$8", [...data, id]);
-  else await q("insert into exercises(subject,level,title,statement,solution,video_url,hint) values($1,$2,$3,$4,$5,$6,$7)", data);
+  const momento = Number(form.get("momento")), nivel = Number(form.get("nivel"));
+  if (![0, 1, 2, 3].includes(momento) || !Number.isInteger(nivel) || nivel < 1 || nivel > 6) return { error: "Revisa el momento y el nivel." };
+  const data = [subject, level, title, statement, solution, video, hint, momento, nivel, `Nivel ${nivel}`, str(form, "unidad")];
+  if (id) await q("update exercises set subject=$1,level=$2,title=$3,statement=$4,solution=$5,video_url=$6,hint=$7,momento=$8,nivel=$9,nivel_titulo=case when nivel=$9 then nivel_titulo else $10 end,unidad=$11 where id=$12", [...data, id]);
+  else await q("insert into exercises(subject,level,title,statement,solution,video_url,hint,momento,nivel,nivel_titulo,unidad) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)", data);
   revalidatePath("/profesor");
   redirect("/profesor?ok=1");
 }

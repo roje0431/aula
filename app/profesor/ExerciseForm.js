@@ -20,6 +20,11 @@ export default function ExerciseForm({ exercise: e }) {
       <label>Año<select name="level" defaultValue={e?.level ?? 1}>
         {LEVELS.map((l, i) => <option key={l} value={i + 1}>{l}</option>)}
       </select></label>
+      <label>Momento<select name="momento" defaultValue={e?.momento ?? 1}>
+        {["General", "Momento 1", "Momento 2", "Momento 3"].map((t, i) => <option key={t} value={i}>{t}</option>)}
+      </select></label>
+      <label>Nivel<input name="nivel" type="number" min="1" max="6" required defaultValue={e?.nivel ?? 1} /></label>
+      <label>Unidad o tema<input name="unidad" defaultValue={e?.unidad} /></label>
       <label>Título<input name="title" required defaultValue={e?.title} /></label>
       <label>Enunciado<textarea name="statement" required rows={3} defaultValue={e?.statement} /></label>
       <label>Pista<input name="hint" defaultValue={e?.hint} /></label>
