@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import Guide from "./Guide";
+import { AskForm } from "../../../preguntas/Forms";
 import Rich from "@/lib/Rich";
 import { toggleDone } from "../../../actions";
 
@@ -26,6 +27,7 @@ export default async function Ejercicio({ params }) {
       : e.video_url ? <video src={e.video_url} controls playsInline preload="metadata" />
       : <div className="card">🎬 El vídeo de este ejercicio estará disponible pronto.</div>}
     <Guide key={e.id} hint={e.hint} solution={e.solution} />
+    {user.role !== "profesor" && <AskForm key={`p${e.id}`} exerciseId={e.id} />}
     <form action={toggleDone}>
       <input type="hidden" name="id" value={e.id} />
       <button>{done ? "✅ Completado (desmarcar)" : "Marcar como completado"}</button>

@@ -35,3 +35,7 @@ Las figuras de los ejercicios siguen alojadas en tu proyecto de Lovable: si lo b
 Opcional, para quitar los ejemplos iniciales (ojo: borra también los que hayas creado sin vídeo):
 
     delete from exercises where source_id is null and video_url = '';
+
+## 7. Preguntas al profesor
+Ejecuta `neon_preguntas.sql` en Neon y sube el código nuevo. El alumno pregunta desde cualquier ejercicio y el profesor responde en **Preguntas**.
+Cada alumno puede tener hasta 5 preguntas sin responder.

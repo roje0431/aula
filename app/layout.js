@@ -14,6 +14,7 @@ export default async function Layout({ children }) {
           <Link href={user ? "/aula" : "/"} className="logo">🎓 Aula Virtual</Link>
           <nav>
             {user ? (<>
+              <Link href="/preguntas">Preguntas</Link>
               {user.role === "profesor" && <Link href="/profesor">Panel</Link>}
               <form action={logout}><button className="link">Salir</button></form>
             </>) : <Link href="/login">Ingresar</Link>}
