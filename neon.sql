@@ -37,6 +37,9 @@ create table if not exists questions (
   answered_at timestamptz
 );
 
+alter table questions add column if not exists answer_image text;
+alter table questions add column if not exists answer_video text not null default '';
+
 insert into exercises (subject, level, title, statement, solution, video_url)
 select * from (values
 ('matematicas',1,'Operaciones combinadas','Calcula: 8 + 4 × 3 − 6 ÷ 2','1) Multiplica y divide: 4×3=12, 6÷2=3.

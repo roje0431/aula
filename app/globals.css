@@ -34,3 +34,6 @@ details{background:var(--card);border-radius:14px;padding:14px;margin:14px 0}
 .resumen{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .unit{font-size:17px;margin-bottom:0}
 math{max-width:100%;overflow-x:auto}
+.answer{display:grid;gap:10px}
+.check{display:flex;align-items:center;gap:8px}
+.check input{width:auto}

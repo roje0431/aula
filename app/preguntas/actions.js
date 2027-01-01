@@ -25,7 +25,16 @@ export async function answerQuestion(_, form) {
   if (user.role !== "profesor") return { error: "Solo el profesor puede responder." };
   const answer = String(form.get("answer") ?? "").trim();
   if (!answer || answer.length > 4000) return { error: "Escribe la respuesta (máximo 4000 caracteres)." };
-  await q("update questions set answer=$1, answered_at=now() where id=$2", [answer, Number(form.get("id"))]);
+  const video = String(form.get("video") ?? "").trim();
+  if (video && (!/^https:\/\/\S+$/.test(video) || video.length > 500)) return { error: "El vídeo debe ser un enlace que empiece por https://" };
+  const image = String(form.get("image") ?? "");
+  if (image && (image.length > 700000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(image))) return { error: "La imagen no es válida o es muy grande." };
+  const id = Number(form.get("id"));
+  if (!Number.isInteger(id) || id < 1 || id > 2147483647) return { error: "Pregunta no encontrada." };
+  // Sin imagen nueva se conserva la anterior, salvo que se pida quitarla
+  await q(`update questions set answer=$1, answer_video=$2,
+    answer_image = case when $3 <> '' then $3 when $4 then null else answer_image end, answered_at=now() where id=$5`,
+    [answer, video, image, form.get("removeImage") === "on", id]);
   revalidatePath("/preguntas");
   return { ok: true };
 }

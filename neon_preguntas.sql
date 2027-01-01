@@ -8,3 +8,6 @@ create table if not exists questions (
   created_at timestamptz not null default now(),
   answered_at timestamptz
 );
+
+alter table questions add column if not exists answer_image text;
+alter table questions add column if not exists answer_video text not null default '';

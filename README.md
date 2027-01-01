@@ -39,3 +39,6 @@ Opcional, para quitar los ejemplos iniciales (ojo: borra también los que hayas 
 ## 7. Preguntas al profesor
 Ejecuta `neon_preguntas.sql` en Neon y sube el código nuevo. El alumno pregunta desde cualquier ejercicio y el profesor responde en **Preguntas**.
 Cada alumno puede tener hasta 5 preguntas sin responder.
+
+La respuesta puede llevar texto (un paso por línea), una imagen y un enlace de vídeo (YouTube "no listado" o .mp4).
+Si ya habías ejecutado `neon_preguntas.sql`, ejecútalo otra vez para agregar las columnas nuevas.

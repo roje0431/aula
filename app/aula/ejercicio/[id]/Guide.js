@@ -10,7 +10,7 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
-export default function Guide({ hint, solution }) {
+export default function Guide({ hint, solution, title = "👩‍🏫 Profesor guiado", intro = "Intenta resolverlo y pide ayuda solo cuando la necesites." }) {
   const items = [
     ...(hint ? [{ label: "Pista", text: hint }] : []),
     ...solution.split("\n").map((t) => t.replace(/^\s*\d+[.)]\s+/, "").trim()).filter(Boolean)
@@ -21,8 +21,8 @@ export default function Guide({ hint, solution }) {
   const next = items[shown];
   return (
     <section>
-      <h2>👩‍🏫 Profesor guiado</h2>
-      <p className="muted">Intenta resolverlo y pide ayuda solo cuando la necesites.</p>
+      <h2 className="unit">{title}</h2>
+      {intro && <p className="muted">{intro}</p>}
       <div aria-live="polite">
         {items.slice(0, shown).map((it) => <div className="msg" key={it.label}>
           <b>{it.label}</b>
