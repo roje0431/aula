@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import { sendQuestion, answerQuestion } from "./actions";
+import shrink from "@/lib/shrink";
 
 // onSubmit evita que se borre lo escrito cuando hay un error
 function useForm(serverAction) {
@@ -29,24 +30,6 @@ export function AskForm({ exerciseId }) {
       </form>
     </details>
   );
-}
-
-// Reduce la foto en el teléfono antes de enviarla
-async function shrink(file) {
-  const img = await createImageBitmap(file);
-  for (let side = 1400; side >= 500; side -= 300) {
-    const k = Math.min(1, side / Math.max(img.width, img.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.width * k);
-    canvas.height = Math.round(img.height * k);
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const url = canvas.toDataURL("image/jpeg", 0.8);
-    if (url.length <= 700000) return url;
-  }
-  throw new Error("muy grande");
 }
 
 export function AnswerForm({ id, answer, video, imageSrc }) {

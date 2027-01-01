@@ -15,6 +15,7 @@ export default async function Layout({ children }) {
           <nav>
             {user ? (<>
               <Link href="/preguntas">Preguntas</Link>
+              {(user.level === 7 || user.role === "profesor") && <Link href="/chat">Chat IA</Link>}
               {user.role === "profesor" && <Link href="/profesor">Panel</Link>}
               <form action={logout}><button className="link">Salir</button></form>
             </>) : <Link href="/login">Ingresar</Link>}

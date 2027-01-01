@@ -4,6 +4,7 @@ import { q } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import Guide from "./Guide";
 import Video from "@/lib/Video";
+import { exerciseImage } from "@/lib/image";
 import { AskForm } from "../../../preguntas/Forms";
 import Rich from "@/lib/Rich";
 import { toggleDone } from "../../../actions";
@@ -20,7 +21,8 @@ export default async function Ejercicio({ params }) {
     <h1>{e.title}</h1>
     <p className="muted">{[e.momento ? `Momento ${e.momento}` : "", e.nivel_titulo, e.codigo].filter(Boolean).join(" · ")}</p>
     <p><Rich text={e.statement} /></p>
-    {e.image_url && <img src={e.image_url} alt="Figura del ejercicio" className="figura" />}
+    {exerciseImage(e) && <img src={exerciseImage(e)} alt="Figura del ejercicio" className="figura" />}
+    {user.role === "profesor" && <p><Link className="btn" href={`/profesor?editar=${e.id}`}>✏️ Agregar o cambiar imagen y vídeo</Link></p>}
     {e.video_url ? <Video url={e.video_url} title={e.title} />
       : <div className="card">🎬 El vídeo de este ejercicio estará disponible pronto.</div>}
     <Guide key={e.id} hint={e.hint} solution={e.solution} />

@@ -1,9 +1,24 @@
 "use client";
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useState } from "react";
+import shrink from "@/lib/shrink";
 import { saveExercise } from "../actions";
 import { SUBJECTS, LEVELS } from "@/lib/data";
 
-export default function ExerciseForm({ exercise: e }) {
+export default function ExerciseForm({ exercise: e, imageSrc }) {
+  const [image, setImage] = useState("");
+  const [imageError, setImageError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function pick(ev) {
+    const input = ev.target;
+    setImage(""); setImageError("");
+    if (!input.files[0]) return;
+    setLoading(true);
+    try { setImage(await shrink(input.files[0])); }
+    catch { input.value = ""; setImageError("No se pudo usar esa imagen. Prueba con una foto JPG o PNG."); }
+    setLoading(false);
+  }
+
   const [state, action, pending] = useActionState(saveExercise, null);
   const submit = (ev) => {
     ev.preventDefault();
@@ -29,9 +44,15 @@ export default function ExerciseForm({ exercise: e }) {
       <label>Enunciado<textarea name="statement" required rows={3} defaultValue={e?.statement} /></label>
       <label>Pista<input name="hint" defaultValue={e?.hint} /></label>
       <label>Solución (un paso por línea)<textarea name="solution" rows={4} defaultValue={e?.solution} /></label>
+      <input type="hidden" name="image" value={image} />
+      {imageSrc && !image && <img src={imageSrc} alt="Imagen actual" className="figura" />}
+      <label>Imagen (opcional)<input type="file" accept="image/*" onChange={pick} /></label>
+      {image && <img src={image} alt="Vista previa" className="figura" />}
+      {imageError && <p className="error" role="alert">{imageError}</p>}
+      {imageSrc && !image && <label className="check"><input type="checkbox" name="removeImage" /> Quitar la imagen actual</label>}
       <label>Enlace del vídeo (YouTube o .mp4)<input name="video_url" defaultValue={e?.video_url} placeholder="https://youtu.be/…" /></label>
       {state?.error && <p className="error">{state.error}</p>}
-      <button disabled={pending}>{pending ? "Guardando…" : "Guardar"}</button>
+      <button disabled={pending || loading}>{loading ? "Preparando imagen…" : pending ? "Guardando…" : "Guardar"}</button>
     </form>
   );
 }

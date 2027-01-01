@@ -4,6 +4,7 @@ import { q } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { SUBJECTS, LEVELS } from "@/lib/data";
 import ExerciseForm from "./ExerciseForm";
+import { exerciseImage } from "@/lib/image";
 
 export default async function Profesor({ searchParams }) {
   const user = await requireUser();
@@ -22,7 +23,7 @@ export default async function Profesor({ searchParams }) {
   return (<>
     <h1>Panel del profesor</h1>
     {ok && <p className="ok">Guardado.</p>}
-    <ExerciseForm key={current?.id ?? "nuevo"} exercise={current} />
+    <ExerciseForm key={current?.id ?? "nuevo"} exercise={current} imageSrc={current ? exerciseImage(current) : ""} />
     <h2>Buscar ejercicios</h2>
     <form className="box" method="get">
       <label>Materia<select key={subject} name="materia" defaultValue={subject}>

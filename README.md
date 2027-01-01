@@ -42,3 +42,11 @@ Cada alumno puede tener hasta 5 preguntas sin responder.
 
 La respuesta puede llevar texto (un paso por línea), una imagen y un enlace de vídeo (YouTube "no listado" o .mp4).
 Si ya habías ejecutado `neon_preguntas.sql`, ejecútalo otra vez para agregar las columnas nuevas.
+
+## 8. Imagen en ejercicios y chat para universitarios
+1. Ejecuta `neon_actualizacion.sql` en Neon **antes** de publicar el código nuevo.
+2. Crea una clave gratuita en https://console.groq.com (debes ser mayor de 18) y añádela en Vercel como `GROQ_API_KEY`.
+3. Sube el código a GitHub.
+
+Opcionales: `CHAT_DAILY_LIMIT` (10 por alumno), `CHAT_TOTAL_DAILY_LIMIT` (100 en total), `GROQ_MODEL`.
+El plan gratuito tiene cupos que Groq puede cambiar. La mayoría de edad la declara el propio alumno.
